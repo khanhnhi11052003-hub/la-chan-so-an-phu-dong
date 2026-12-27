@@ -15,11 +15,14 @@ import {
   clearGeminiApiKey,
   getGeminiApiKey,
   getGeminiVoice,
+  getSpeechSpeed,
   setGeminiApiKey,
   setGeminiVoice,
+  setSpeechSpeed,
   speakVietnamese,
   stopSpeaking,
   type GeminiVoiceOption,
+  type SpeechSpeedOption,
 } from '../services/speechService';
 
 interface GeminiVoiceModalProps {
@@ -36,6 +39,7 @@ export function GeminiVoiceModal({
 }: GeminiVoiceModalProps) {
   const [apiKey, setApiKey] = useState(() => getGeminiApiKey());
   const [voice, setVoice] = useState<GeminiVoiceOption>(() => getGeminiVoice());
+  const [speed, setSpeed] = useState<SpeechSpeedOption>(() => getSpeechSpeed());
   const [showKey, setShowKey] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
   const [isTesting, setIsTesting] = useState(false);
@@ -59,6 +63,7 @@ export function GeminiVoiceModal({
   const handleSave = () => {
     setGeminiApiKey(apiKey);
     setGeminiVoice(voice);
+    setSpeechSpeed(speed);
     setErrorMsg(null);
     setSavedNotice(true);
     onStatusChange();
@@ -82,6 +87,7 @@ export function GeminiVoiceModal({
 
     setGeminiApiKey(apiKey);
     setGeminiVoice(voice);
+    setSpeechSpeed(speed);
     onStatusChange();
     setErrorMsg(null);
 
@@ -222,6 +228,39 @@ export function GeminiVoiceModal({
                     <p className="text-[11px] font-medium text-slate-500">
                       Giọng {opt.sub}
                     </p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Chọn tốc độ đọc */}
+          <div>
+            <p className="text-xs font-bold text-[#0F294A] sm:text-sm">
+              Tốc độ đọc
+            </p>
+            <div className="mt-2 grid grid-cols-3 gap-2">
+              {[
+                { value: 0.9 as SpeechSpeedOption, label: 'Chậm (0.9x)' },
+                { value: 1.1 as SpeechSpeedOption, label: 'Vừa (1.1x)' },
+                { value: 1.3 as SpeechSpeedOption, label: 'Nhanh (1.3x)' },
+              ].map((opt) => {
+                const active = speed === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => {
+                      setSpeed(opt.value);
+                      setSpeechSpeed(opt.value);
+                    }}
+                    className={`min-h-[42px] rounded-2xl border px-2 py-2 text-xs font-bold transition ${
+                      active
+                        ? 'border-[#0F294A] bg-blue-50/70 text-[#0F294A] ring-1 ring-[#0F294A]'
+                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    {opt.label}
                   </button>
                 );
               })}

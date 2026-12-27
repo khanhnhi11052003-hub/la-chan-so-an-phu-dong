@@ -1,7 +1,13 @@
 import { useEffect, useState } from 'react';
 import { X, Volume2, Square, Share2, Check, AlertCircle, Loader2 } from 'lucide-react';
 import type { AlertItem } from '../types';
-import { speakVietnamese, stopSpeaking } from '../services/speechService';
+import {
+  getSpeechSpeed,
+  setSpeechSpeed,
+  speakVietnamese,
+  stopSpeaking,
+  type SpeechSpeedOption,
+} from '../services/speechService';
 import { getPublicShareUrl } from '../services/dataService';
 
 interface AlertDetailModalProps {
@@ -14,6 +20,7 @@ export function AlertDetailModal({ alert, onClose }: AlertDetailModalProps) {
   const [isLoadingSpeech, setIsLoadingSpeech] = useState(false);
   const [speechNotice, setSpeechNotice] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [speed, setSpeed] = useState<SpeechSpeedOption>(() => getSpeechSpeed());
 
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
@@ -174,6 +181,31 @@ export function AlertDetailModal({ alert, onClose }: AlertDetailModalProps) {
               </>
             )}
           </button>
+
+          {/* Chỉnh tốc độ đọc ngay tại bài */}
+          <div
+            className="flex min-h-[46px] items-center rounded-xl bg-slate-100 p-1"
+            role="group"
+            aria-label="Chỉnh tốc độ đọc"
+          >
+            {([0.9, 1.1, 1.3] as SpeechSpeedOption[]).map((s) => (
+              <button
+                key={s}
+                type="button"
+                onClick={() => {
+                  setSpeed(s);
+                  setSpeechSpeed(s);
+                }}
+                className={`min-h-[38px] rounded-lg px-2.5 text-xs font-extrabold transition ${
+                  speed === s
+                    ? 'bg-white text-[#0F294A] shadow-sm'
+                    : 'text-slate-600 hover:text-[#0F294A]'
+                }`}
+              >
+                {s}x
+              </button>
+            ))}
+          </div>
         </div>
 
         {speechNotice && (

@@ -4,9 +4,11 @@ export interface SpeechResult {
 }
 
 export type GeminiVoiceOption = 'Kore' | 'Puck';
+export type SpeechSpeedOption = 0.9 | 1.1 | 1.3;
 
 const GEMINI_KEY_STORAGE = 'lachanso_gemini_api_key';
 const GEMINI_VOICE_STORAGE = 'lachanso_gemini_voice';
+const SPEECH_SPEED_STORAGE = 'lachanso_speech_speed';
 const EXPRESSIVE_VI_STYLE =
   'warm, expressive, empathetic, natural Vietnamese community host voice, speaking gently and clearly with natural pauses so elderly listeners and families feel reassured and easily understand';
 
@@ -81,6 +83,28 @@ export function setGeminiVoice(voice: GeminiVoiceOption): void {
     localStorage.setItem(GEMINI_VOICE_STORAGE, voice);
   } catch {
     // Bỏ qua
+  }
+}
+
+export function getSpeechSpeed(): SpeechSpeedOption {
+  try {
+    const raw = localStorage.getItem(SPEECH_SPEED_STORAGE);
+    const num = Number(raw);
+    if (num === 0.9 || num === 1.1 || num === 1.3) return num;
+  } catch {
+    // Bỏ qua
+  }
+  return 1.1;
+}
+
+export function setSpeechSpeed(speed: SpeechSpeedOption): void {
+  try {
+    localStorage.setItem(SPEECH_SPEED_STORAGE, String(speed));
+  } catch {
+    // Bỏ qua
+  }
+  if (activeAudio) {
+    activeAudio.playbackRate = speed;
   }
 }
 
@@ -272,6 +296,7 @@ function playSingleAudioUrl(
 
     audioEl.src = audioUrl;
     audioEl.currentTime = 0;
+    audioEl.playbackRate = getSpeechSpeed();
 
     audioEl.play().catch(() => {
       if (sessionId !== speechSessionId) {
@@ -388,7 +413,7 @@ function playNativeSpeech(
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = 'vi-VN';
   utterance.voice = voice;
-  utterance.rate = 0.94;
+  utterance.rate = getSpeechSpeed();
   utterance.pitch = 1;
   activeUtterance = utterance;
 
