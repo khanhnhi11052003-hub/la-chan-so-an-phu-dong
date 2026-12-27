@@ -10,6 +10,10 @@ const GEMINI_VOICE_STORAGE = 'lachanso_gemini_voice';
 const EXPRESSIVE_VI_STYLE =
   'warm, expressive, empathetic, natural Vietnamese community host voice, speaking gently and clearly with natural pauses so elderly listeners and families feel reassured and easily understand';
 
+// File WAV im lặng siêu nhỏ (44 bytes) dùng để mở khóa phát âm thanh ngay trong cú chạm trên iOS Safari
+const SILENT_WAV_DATA_URL =
+  'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+
 const audioUrlCache = new Map<string, string>();
 
 let cachedVoices: SpeechSynthesisVoice[] = [];
@@ -79,6 +83,18 @@ export function setGeminiVoice(voice: GeminiVoiceOption): void {
   }
 }
 
+/**
+ * Làm sạch ký tự đặc biệt để giọng đọc tự nhiên, không bị vấp dấu gạch hay ký hiệu.
+ */
+function prepareSpeechText(raw: string): string {
+  return raw
+    .replace(/[•→⚠️📌🏷️💡✅👉]/g, ' ')
+    .replace(/\s*\/\s*/g, ', ')
+    .replace(/#/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function base64ToAudioUrl(base64Data: string, mimeType: string): string {
   const binaryString = atob(base64Data);
   const len = binaryString.length;
@@ -88,6 +104,28 @@ function base64ToAudioUrl(base64Data: string, mimeType: string): string {
   }
   const blob = new Blob([bytes], { type: mimeType || 'audio/wav' });
   return URL.createObjectURL(blob);
+}
+
+function createUnlockedAudioElement(): HTMLAudioElement {
+  const audioEl = new Audio();
+  audioEl.preload = 'auto';
+  try {
+    audioEl.src = SILENT_WAV_DATA_URL;
+    const playPromise = audioEl.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          audioEl.pause();
+          audioEl.currentTime = 0;
+        })
+        .catch(() => {
+          // Bỏ qua nếu trình duyệt không cần unlock
+        });
+    }
+  } catch {
+    // Bỏ qua
+  }
+  return audioEl;
 }
 
 async function playAudioUrl(
@@ -100,7 +138,6 @@ async function playAudioUrl(
   if (sessionId !== speechSessionId) return;
 
   activeAudio = audioEl;
-  audioEl.src = audioUrl;
   audioEl.onended = () => {
     if (sessionId !== speechSessionId) return;
     activeAudio = null;
@@ -111,6 +148,9 @@ async function playAudioUrl(
     activeAudio = null;
     onError('Không phát được âm thanh trên trình duyệt này.');
   };
+
+  audioEl.src = audioUrl;
+  audioEl.currentTime = 0;
 
   try {
     await audioEl.play();
@@ -187,7 +227,7 @@ async function playWithDirectGeminiTts(
       onLoadingChange?.(false);
       if (sessionId !== speechSessionId) return;
       onError(
-        'Không tạo được giọng đọc Gemini. Bạn kiểm tra lại API Key trong nút "Giọng AI" hoặc kết nối mạng nhé.'
+        'Không tạo được giọng đọc Gemini. Bạn kiểm tra lại API Key (bắt đầu bằng AIza...) trong nút "Giọng AI" nhé.'
       );
       return;
     }
@@ -222,7 +262,38 @@ async function playViaServerTts(
     });
 
     if (!res.ok) {
-      throw new Error(`HTTP_${res.status}`);
+      let errPayload: { error?: string; message?: string } = {};
+      try {
+        errPayload = (await res.json()) as { error?: string; message?: string };
+      } catch {
+        // Bỏ qua
+      }
+
+      onLoadingChange?.(false);
+      if (sessionId !== speechSessionId) return;
+
+      // Nếu khóa trên Vercel bị sai thì báo rõ ngay, không âm thầm đọc bằng giọng máy
+      if (errPayload.error === 'INVALID_API_KEY') {
+        onError(
+          errPayload.message ||
+            'GEMINI_API_KEY trên Vercel không hợp lệ (cần mã AIza... từ Google AI Studio).'
+        );
+        return;
+      }
+
+      // Trường hợp đang chạy localhost (404) hoặc chưa cài Key trên Vercel (503) → fallback giọng máy nếu có
+      const hasSynth = 'speechSynthesis' in window;
+      const viVoice = hasSynth ? findVietnameseVoice() : undefined;
+      if (hasSynth && viVoice) {
+        playNativeSpeech(text, viVoice, sessionId, onEnd, onError);
+        return;
+      }
+
+      onError(
+        errPayload.message ||
+          'Chưa bật giọng đọc Gemini AI trên máy chủ. Bạn bấm nút "Giọng AI" để nhập Gemini API Key nghe thử nhé!'
+      );
+      return;
     }
 
     const data = (await res.json()) as { audioBase64?: string; mimeType?: string };
@@ -246,7 +317,6 @@ async function playViaServerTts(
     onLoadingChange?.(false);
     if (sessionId !== speechSessionId) return;
 
-    // Fallback về giọng đọc có sẵn trên thiết bị nếu /api/tts chưa cấu hình Key
     const hasSynth = 'speechSynthesis' in window;
     const viVoice = hasSynth ? findVietnameseVoice() : undefined;
     if (hasSynth && viVoice) {
@@ -254,9 +324,7 @@ async function playViaServerTts(
       return;
     }
 
-    onError(
-      'Chưa bật giọng đọc Gemini AI trên máy chủ hoặc thiết bị. Bạn bấm nút "Giọng AI" để nhập Gemini API Key nghe thử ngay nhé!'
-    );
+    onError('Không kết nối được tới dịch vụ giọng đọc. Bà con kiểm tra lại mạng nhé.');
   }
 }
 
@@ -323,7 +391,7 @@ function playNativeSpeech(
  * 4. Khi mất mạng → dùng giọng tiếng Việt có sẵn trên thiết bị.
  */
 export function speakVietnamese(
-  text: string,
+  rawText: string,
   onEnd: () => void,
   onError: (message: string) => void,
   onLoadingChange?: (loading: boolean) => void
@@ -339,14 +407,14 @@ export function speakVietnamese(
   speechSessionId += 1;
   const currentSession = speechSessionId;
 
-  const cleaned = text.replace(/\s+/g, ' ').trim();
+  const cleaned = prepareSpeechText(rawText);
   if (!cleaned) {
     onEnd();
     return { supported: true };
   }
 
-  // Tạo sẵn đối tượng Audio ngay trong thao tác chạm của người dùng (tránh iOS Safari chặn)
-  const audioEl = new Audio();
+  // Mở khóa Audio ngay trong cú chạm để iOS Safari / Android Chrome không chặn phát sau khi fetch
+  const audioEl = createUnlockedAudioElement();
   const voice = getGeminiVoice();
   const cacheKey = `${voice}:${cleaned}`;
   const cached = audioUrlCache.get(cacheKey);

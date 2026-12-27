@@ -6,7 +6,10 @@ const EXPRESSIVE_VI_STYLE =
 export async function POST(request: Request): Promise<Response> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) {
-    return Response.json({ error: 'MISSING_SERVER_KEY' }, { status: 503 });
+    return Response.json(
+      { error: 'MISSING_SERVER_KEY', message: 'Chưa cài GEMINI_API_KEY trên Vercel.' },
+      { status: 503 }
+    );
   }
 
   let body: { text?: unknown; voice?: unknown };
@@ -57,14 +60,31 @@ export async function POST(request: Request): Promise<Response> {
 
     const audioOutput = interaction.output_audio;
     if (!audioOutput?.data) {
-      return Response.json({ error: 'EMPTY_AUDIO' }, { status: 502 });
+      return Response.json(
+        { error: 'EMPTY_AUDIO', message: 'Gemini không trả về dữ liệu âm thanh.' },
+        { status: 502 }
+      );
     }
 
     return Response.json({
       audioBase64: audioOutput.data,
       mimeType: audioOutput.mime_type || 'audio/wav',
     });
-  } catch {
-    return Response.json({ error: 'TTS_FAILED' }, { status: 500 });
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : 'UNKNOWN_ERROR';
+    const isAuthError =
+      detail.includes('API_KEY') ||
+      detail.includes('401') ||
+      detail.includes('403') ||
+      detail.includes('PERMISSION_DENIED');
+    return Response.json(
+      {
+        error: isAuthError ? 'INVALID_API_KEY' : 'TTS_FAILED',
+        message: isAuthError
+          ? 'GEMINI_API_KEY trên Vercel không hợp lệ (cần khóa AIza... từ Google AI Studio).'
+          : 'Không tạo được giọng đọc lúc này.',
+      },
+      { status: isAuthError ? 401 : 500 }
+    );
   }
 }
