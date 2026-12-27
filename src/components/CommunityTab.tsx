@@ -105,11 +105,13 @@ export function CommunityTab() {
         </div>
       </div>
 
-      {/* Phần 1: Bà con báo chiêu lừa mới */}
-      <section
-        aria-labelledby="report-heading"
-        className="card-soft rounded-3xl bg-white p-5 sm:p-6"
-      >
+      {/* Bố cục chia 2 cột song song trên màn hình lớn */}
+      <div className="grid items-start gap-6 lg:grid-cols-12">
+        {/* Phần 1: Bà con báo chiêu lừa mới */}
+        <section
+          aria-labelledby="report-heading"
+          className="card-soft rounded-3xl bg-white p-5 sm:p-6 lg:col-span-7"
+        >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 id="report-heading" className="text-lg font-extrabold text-[#0F294A]">
@@ -315,7 +317,7 @@ export function CommunityTab() {
       {/* Phần 2: Tạo bảng mã QR sẵn để in dán (Khổ A5) */}
       <section
         aria-labelledby="poster-heading"
-        className="card-soft rounded-3xl bg-white p-5 sm:p-6"
+        className="card-soft rounded-3xl bg-white p-5 sm:p-6 lg:col-span-5"
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -393,6 +395,7 @@ export function CommunityTab() {
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 }

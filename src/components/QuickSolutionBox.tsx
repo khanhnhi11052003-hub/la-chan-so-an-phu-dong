@@ -157,9 +157,14 @@ export function QuickSolutionBox({
         })}
       </div>
 
-      {/* Kết quả giải pháp tức thì */}
+      {/* Kết quả giải pháp tức thì (chia 2 cột song song trên màn hình rộng) */}
       {query.trim().length > 0 && (
-        <div className="mt-5 space-y-3" aria-live="polite">
+        <div
+          className={`mt-5 ${
+            solutions.length > 1 ? 'grid gap-4 md:grid-cols-2' : 'space-y-3'
+          }`}
+          aria-live="polite"
+        >
           {solutions.length === 0 ? (
             <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
               <p className="font-bold">
@@ -202,9 +207,10 @@ export function QuickSolutionBox({
               return (
                 <div
                   key={sol.id}
-                  className={`rounded-2xl border-2 p-4 sm:p-5 ${boxTheme}`}
+                  className={`flex h-full flex-col justify-between rounded-2xl border-2 p-4 sm:p-5 ${boxTheme}`}
                 >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="flex items-start gap-2.5">
                       {isSos || isHigh ? (
                         <ShieldAlert
@@ -281,17 +287,18 @@ export function QuickSolutionBox({
                         <span>{step}</span>
                       </li>
                     ))}
-                  </ol>
+                    </ol>
+                  </div>
 
                   {sol.showSosButton && (
                     <div className="mt-4">
                       <button
                         type="button"
                         onClick={onOpenSos}
-                        className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-red-700 sm:w-auto"
+                        className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-red-700"
                       >
                         <PhoneCall className="h-4 w-4" aria-hidden="true" />
-                        <span>Mở bảng Gọi gấp (113 / Khóa thẻ ngân hàng)</span>
+                        <span>Mở bảng Gọi gấp (113 / Khóa thẻ)</span>
                       </button>
                     </div>
                   )}
