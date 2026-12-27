@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { ChecklistSign } from '../types';
 import { evaluateChecklist, scanTextOrLink } from '../services/riskEngine';
+import { ScamQuizCard } from './ScamQuizCard';
 
 interface Check30sTabProps {
   signs: ChecklistSign[];
@@ -311,6 +312,9 @@ export function Check30sTab({ signs, onOpenSos }: Check30sTabProps) {
           </div>
         )}
       </section>
+
+      {/* Phần C: Trắc nghiệm tình huống "Thử tài né bẫy" */}
+      <ScamQuizCard />
     </div>
   );
 }

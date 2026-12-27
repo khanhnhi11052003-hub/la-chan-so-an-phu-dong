@@ -47,7 +47,7 @@ export function Footer({ canInstallPwa, onInstallPwa }: FooterProps) {
             Dự án cộng đồng “Lá Chắn Số – An Phú Đông” (Phiên bản thử nghiệm MVP)
           </p>
           <p className="mt-1">
-            Nội dung được tổng hợp theo khuyến cáo của Cục An toàn thông tin (Bộ TT&TT), Cổng cảnh báo an toàn thông tin Việt Nam (canhbao.ncsc.gov.vn) và Bộ Công an nhằm phục vụ bà con, tiểu thương, sinh viên khu vực An Phú Đông, TP.HCM.
+            Nội dung được tổng hợp theo khuyến cáo của Cục An toàn thông tin (Bộ TT&TT), Cổng cảnh báo an toàn thông tin Việt Nam (canhbao.ncsc.gov.vn) và Bộ Công an; định hướng phối hợp xác thực và lan tỏa cùng UBND, Đoàn Thanh niên và Tổ dân phố Phường An Phú Đông, TP.HCM.
           </p>
         </div>
       </div>
