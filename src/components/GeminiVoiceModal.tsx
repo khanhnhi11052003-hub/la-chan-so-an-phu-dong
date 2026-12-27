@@ -232,7 +232,7 @@ export function GeminiVoiceModal({
           <div className="flex items-start gap-2 rounded-2xl bg-emerald-50 p-3 text-xs text-emerald-950">
             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
             <span>
-              Khóa chỉ lưu trên trình duyệt máy của bạn (hoặc file <code>.env.local</code>), không lưu lên bất kỳ máy chủ trung gian nào.
+              Nếu bạn đã cài <code>GEMINI_API_KEY</code> trên Vercel thì mọi điện thoại mở web đều tự nghe được giọng truyền cảm <strong>gemini-3.8-flash-tts</strong> mà không cần nhập khóa ở đây.
             </span>
           </div>
 

@@ -7,6 +7,8 @@ export type GeminiVoiceOption = 'Kore' | 'Puck';
 
 const GEMINI_KEY_STORAGE = 'lachanso_gemini_api_key';
 const GEMINI_VOICE_STORAGE = 'lachanso_gemini_voice';
+const EXPRESSIVE_VI_STYLE =
+  'warm, expressive, empathetic, natural Vietnamese community host voice, speaking gently and clearly with natural pauses so elderly listeners and families feel reassured and easily understand';
 
 const audioUrlCache = new Map<string, string>();
 
@@ -88,11 +90,43 @@ function base64ToAudioUrl(base64Data: string, mimeType: string): string {
   return URL.createObjectURL(blob);
 }
 
-async function playWithGeminiTts(
+async function playAudioUrl(
+  audioEl: HTMLAudioElement,
+  audioUrl: string,
+  sessionId: number,
+  onEnd: () => void,
+  onError: (message: string) => void
+): Promise<void> {
+  if (sessionId !== speechSessionId) return;
+
+  activeAudio = audioEl;
+  audioEl.src = audioUrl;
+  audioEl.onended = () => {
+    if (sessionId !== speechSessionId) return;
+    activeAudio = null;
+    onEnd();
+  };
+  audioEl.onerror = () => {
+    if (sessionId !== speechSessionId) return;
+    activeAudio = null;
+    onError('Không phát được âm thanh trên trình duyệt này.');
+  };
+
+  try {
+    await audioEl.play();
+  } catch {
+    if (sessionId !== speechSessionId) return;
+    activeAudio = null;
+    onError('Trình duyệt đang chặn phát âm thanh. Bà con bấm lại nút Nghe đọc nhé.');
+  }
+}
+
+async function playWithDirectGeminiTts(
   text: string,
   apiKey: string,
   voice: GeminiVoiceOption,
   sessionId: number,
+  audioEl: HTMLAudioElement,
   onEnd: () => void,
   onError: (message: string) => void,
   onLoadingChange?: (loading: boolean) => void
@@ -110,7 +144,7 @@ async function playWithGeminiTts(
       });
 
       const interaction = await client.interactions.create({
-        model: 'gemini-3.8-flash-lite-tts',
+        model: 'gemini-3.8-flash-tts',
         input: [
           {
             type: 'user_input',
@@ -121,8 +155,7 @@ async function playWithGeminiTts(
                 annotations: [
                   {
                     type: 'speech_metadata',
-                    style:
-                      'warm, clear, calm, natural Vietnamese narration at a gentle pace for elderly listeners',
+                    style: EXPRESSIVE_VI_STYLE,
                   },
                 ],
               },
@@ -142,7 +175,7 @@ async function playWithGeminiTts(
 
       const audioOutput = interaction.output_audio;
       if (!audioOutput?.data) {
-        throw new Error('Không nhận được dữ liệu âm thanh từ Gemini.');
+        throw new Error('EMPTY_AUDIO');
       }
 
       audioUrl = base64ToAudioUrl(
@@ -161,27 +194,69 @@ async function playWithGeminiTts(
     onLoadingChange?.(false);
   }
 
-  if (sessionId !== speechSessionId) return;
+  await playAudioUrl(audioEl, audioUrl, sessionId, onEnd, onError);
+}
 
-  const audio = new Audio(audioUrl);
-  activeAudio = audio;
-  audio.onended = () => {
-    if (sessionId !== speechSessionId) return;
-    activeAudio = null;
-    onEnd();
-  };
-  audio.onerror = () => {
-    if (sessionId !== speechSessionId) return;
-    activeAudio = null;
-    onError('Không phát được âm thanh trên trình duyệt này.');
-  };
+async function playViaServerTts(
+  text: string,
+  voice: GeminiVoiceOption,
+  sessionId: number,
+  audioEl: HTMLAudioElement,
+  onEnd: () => void,
+  onError: (message: string) => void,
+  onLoadingChange?: (loading: boolean) => void
+): Promise<void> {
+  const cacheKey = `${voice}:${text}`;
+  const cached = audioUrlCache.get(cacheKey);
+  if (cached) {
+    await playAudioUrl(audioEl, cached, sessionId, onEnd, onError);
+    return;
+  }
 
+  onLoadingChange?.(true);
   try {
-    await audio.play();
+    const res = await fetch('/api/tts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, voice }),
+    });
+
+    if (!res.ok) {
+      throw new Error(`HTTP_${res.status}`);
+    }
+
+    const data = (await res.json()) as { audioBase64?: string; mimeType?: string };
+    if (!data.audioBase64) {
+      throw new Error('EMPTY_AUDIO');
+    }
+
+    if (sessionId !== speechSessionId) {
+      onLoadingChange?.(false);
+      return;
+    }
+
+    const audioUrl = base64ToAudioUrl(
+      data.audioBase64,
+      data.mimeType || 'audio/wav'
+    );
+    audioUrlCache.set(cacheKey, audioUrl);
+    onLoadingChange?.(false);
+    await playAudioUrl(audioEl, audioUrl, sessionId, onEnd, onError);
   } catch {
+    onLoadingChange?.(false);
     if (sessionId !== speechSessionId) return;
-    activeAudio = null;
-    onError('Trình duyệt đang chặn phát âm thanh. Bà con bấm lại nút Nghe đọc nhé.');
+
+    // Fallback về giọng đọc có sẵn trên thiết bị nếu /api/tts chưa cấu hình Key
+    const hasSynth = 'speechSynthesis' in window;
+    const viVoice = hasSynth ? findVietnameseVoice() : undefined;
+    if (hasSynth && viVoice) {
+      playNativeSpeech(text, viVoice, sessionId, onEnd, onError);
+      return;
+    }
+
+    onError(
+      'Chưa bật giọng đọc Gemini AI trên máy chủ hoặc thiết bị. Bạn bấm nút "Giọng AI" để nhập Gemini API Key nghe thử ngay nhé!'
+    );
   }
 }
 
@@ -241,9 +316,11 @@ function playNativeSpeech(
 }
 
 /**
- * Đọc văn bản tiếng Việt:
- * 1. Nếu có Gemini API Key và đang có mạng → đọc bằng giọng Gemini AI (gemini-3.8-flash-lite-tts).
- * 2. Nếu chưa có Key hoặc đang mất mạng → tự động dùng giọng tiếng Việt có sẵn trên thiết bị.
+ * Đọc văn bản tiếng Việt truyền cảm:
+ * 1. Nếu đã cache âm thanh → phát ngay lập tức.
+ * 2. Nếu người dùng có Key riêng → gọi trực tiếp gemini-3.8-flash-tts.
+ * 3. Nếu đang có mạng → gọi qua Vercel Function /api/tts để mọi điện thoại đều nghe giọng AI truyền cảm.
+ * 4. Khi mất mạng → dùng giọng tiếng Việt có sẵn trên thiết bị.
  */
 export function speakVietnamese(
   text: string,
@@ -268,16 +345,39 @@ export function speakVietnamese(
     return { supported: true };
   }
 
+  // Tạo sẵn đối tượng Audio ngay trong thao tác chạm của người dùng (tránh iOS Safari chặn)
+  const audioEl = new Audio();
+  const voice = getGeminiVoice();
+  const cacheKey = `${voice}:${cleaned}`;
+  const cached = audioUrlCache.get(cacheKey);
+  if (cached) {
+    void playAudioUrl(audioEl, cached, currentSession, onEnd, onError);
+    return { supported: true };
+  }
+
   const apiKey = getGeminiApiKey();
   const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
 
   if (apiKey && isOnline) {
-    const voice = getGeminiVoice();
-    void playWithGeminiTts(
+    void playWithDirectGeminiTts(
       cleaned,
       apiKey,
       voice,
       currentSession,
+      audioEl,
+      onEnd,
+      onError,
+      onLoadingChange
+    );
+    return { supported: true };
+  }
+
+  if (isOnline) {
+    void playViaServerTts(
+      cleaned,
+      voice,
+      currentSession,
+      audioEl,
       onEnd,
       onError,
       onLoadingChange
@@ -287,7 +387,6 @@ export function speakVietnamese(
 
   const hasSynth = 'speechSynthesis' in window;
   const viVoice = hasSynth ? findVietnameseVoice() : undefined;
-
   if (hasSynth && viVoice) {
     playNativeSpeech(cleaned, viVoice, currentSession, onEnd, onError);
     return { supported: true };
@@ -295,9 +394,7 @@ export function speakVietnamese(
 
   return {
     supported: false,
-    reason: apiKey
-      ? 'Đang mất mạng nên không gọi được giọng Gemini AI. Khi có mạng sẽ nghe đọc rõ ngay ạ.'
-      : 'Máy tính này chưa có giọng đọc tiếng Việt. Bạn bấm nút "Giọng AI" ở góc trên để dán Gemini API Key là nghe đọc chuẩn tiếng Việt ngay nhé!',
+    reason: 'Đang mất mạng nên không gọi được giọng đọc Gemini AI.',
   };
 }
 
