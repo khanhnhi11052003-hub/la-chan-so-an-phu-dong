@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Phóng to/thu nhỏ toàn bộ giao diện theo tỷ lệ dễ đọc cho cô chú lớn tuổi */
+html.scale-normal {
+  font-size: 16px;
+}
+
+html.scale-large {
+  font-size: 18px;
+}
+
+html.scale-xlarge {
+  font-size: 20px;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  background-color: #eef2f7;
+  color: #0f172a;
+}
+
+/* Đổ bóng mềm hiện đại kiểu ứng dụng di động */
+.card-soft {
+  box-shadow: 0 6px 24px -6px rgba(15, 41, 74, 0.08), 0 2px 6px -2px rgba(15, 41, 74, 0.04);
+}
+
+.card-soft-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-soft-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px -8px rgba(15, 41, 74, 0.15), 0 4px 10px -2px rgba(15, 41, 74, 0.05);
+}
+
+/* Viền focus rõ ràng cho bàn phím */
+*:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* Chỉ in đúng bảng mã QR khổ A5 khi bấm nút In bảng QR */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-qr-poster,
+  #printable-qr-poster * {
+    visibility: visible;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #printable-qr-poster {
+    position: fixed;
+    left: 50%;
+    top: 24px;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 420px;
+    box-shadow: none;
+  }
+}

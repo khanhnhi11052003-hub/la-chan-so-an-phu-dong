@@ -1,0 +1,66 @@
+[
+  {
+    "id": "ask-otp",
+    "keyword": "Hỏi mã OTP",
+    "text": "Hỏi đọc mã số OTP (dãy số ngân hàng vừa nhắn về máy) hoặc mật khẩu",
+    "helper": "Ngân hàng và Công an thật KHÔNG BAO GIỜ hỏi mã số này.",
+    "isCritical": true,
+    "weight": 3
+  },
+  {
+    "id": "install-strange-app",
+    "keyword": "Link / App lạ",
+    "text": "Kêu bấm đường link lạ hoặc cài ứng dụng ngoài CH Play / App Store",
+    "helper": "Ví dụ: gửi file cài đặt qua Zalo kêu tải 'VNeID mới', 'ứng dụng thuế', 'cắt điện'.",
+    "isCritical": true,
+    "weight": 3
+  },
+  {
+    "id": "threat-transfer",
+    "keyword": "Dọa dính án",
+    "text": "Hù dọa dính án, phạt nguội rồi kêu chuyển tiền 'để chứng minh vô tội'",
+    "helper": "Hay gọi vào giờ nghỉ trưa hoặc lúc ở nhà một mình để làm bà con hoảng sợ.",
+    "isCritical": true,
+    "weight": 3
+  },
+  {
+    "id": "keep-secret",
+    "keyword": "Cấm kể người nhà",
+    "text": "Cấm không được kể với người thân, bạn bè hay hỏi nhân viên ngân hàng",
+    "helper": "Kẻ xấu rất sợ bà con hỏi người nhà vì sẽ bị lộ tẩy ngay.",
+    "isCritical": true,
+    "weight": 3
+  },
+  {
+    "id": "rush-urgency",
+    "keyword": "Hối làm gấp",
+    "text": "Thúc giục làm gấp trong vài phút, không cho thời gian suy nghĩ",
+    "helper": "Ví dụ: '2 tiếng nữa cắt điện', 'chuyển ngay kẻo mất suất phòng/hàng'.",
+    "isCritical": false,
+    "weight": 1
+  },
+  {
+    "id": "too-good-to-be-true",
+    "keyword": "Việc nhẹ lương cao",
+    "text": "Hứa hẹn việc nhẹ lương cao, trúng thưởng lớn hoặc cho vay tiền quá dễ",
+    "helper": "Thường bắt nạp trước một khoản tiền nhỏ rồi mới cho nhận thưởng hoặc nhận việc.",
+    "isCritical": false,
+    "weight": 1
+  },
+  {
+    "id": "fake-relative-account",
+    "keyword": "Tài khoản tên lạ",
+    "text": "Người quen nhắn mượn tiền trên mạng nhưng tên tài khoản ngân hàng lại là người lạ",
+    "helper": "Hoặc gọi video chỉ hiện mặt 2–3 giây bị mờ rồi tắt ngang.",
+    "isCritical": false,
+    "weight": 1
+  },
+  {
+    "id": "fake-qr-receipt",
+    "keyword": "Ảnh bill giả",
+    "text": "Khách đưa ảnh đã chuyển khoản nhưng điện thoại mình chưa thấy tiền vào",
+    "helper": "Tiểu thương cần kiểm tra trực tiếp trên máy của mình trước khi giao hàng.",
+    "isCritical": false,
+    "weight": 1
+  }
+]

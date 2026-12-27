@@ -1,0 +1,194 @@
+[
+  {
+    "id": "gia-cong-an-vneid",
+    "title": "Giả Công an phường gọi hù dọa, kêu cài ứng dụng cập nhật VNeID",
+    "shortSummary": "Tự xưng Công an An Phú Đông, dọa dính án rồi dụ bấm link cài ứng dụng giả để rút tiền.",
+    "audience": ["elderly", "student_worker"],
+    "audienceLabel": "Cô chú lớn tuổi & Sinh viên",
+    "severity": "high",
+    "icon": "phone-off",
+    "keywords": ["Giả Công an", "Link VNeID giả", "Cài app lạ"],
+    "mantra": "Công an KHÔNG BAO GIỜ gọi điện kêu chuyển tiền hay cài ứng dụng qua link lạ.",
+    "signs": [
+      "Gọi bằng số di động lạ hoặc tự xưng cán bộ Công an phường, Viện kiểm sát.",
+      "Dọa bà con 'dính đường dây rửa tiền', 'trúng phạt nguội' hoặc 'chưa đồng bộ căn cước VNeID'.",
+      "Gửi đường link qua Zalo kêu tải ứng dụng lạ (ngoài CH Play hoặc App Store), rồi kêu quay màn hình hoặc đọc mã số ngân hàng."
+    ],
+    "realStory": "Nhiều cô chú ở khu vực An Phú Đông nhận được cuộc gọi giọng rất nghiêm, đọc đúng tên và địa chỉ nhà. Họ dọa sắp bị khóa tài khoản nếu không cài ngay 'ứng dụng VNeID mới' qua Zalo. Khi cô chú bấm cài theo, điện thoại tự nhiên tối màn hình rồi tiền trong tài khoản bị rút sạch.",
+    "immediateSteps": [
+      "Cúp máy ngay lập tức, không nói chuyện tiếp dù đối phương hù dọa lớn tiếng.",
+      "Không bấm vào bất kỳ đường link nào họ gửi qua Zalo hay tin nhắn.",
+      "Nếu cần làm giấy tờ, bà con cứ đi bộ hoặc nhờ người nhà chở thẳng ra trụ sở Công an Phường An Phú Đông hỏi cho chắc."
+    ],
+    "updatedAt": "2026-12",
+    "source": "Bộ Công an & Cục An toàn thông tin"
+  },
+  {
+    "id": "gia-mat-giong-nguoi-than",
+    "title": "Giả mặt, giả giọng con cháu gọi video mượn tiền gấp",
+    "shortSummary": "Ghép mặt và giọng con cháu gọi video 3 giây bị mờ rồi tắt, nhắn tin mượn tiền vào tài khoản lạ.",
+    "audience": ["elderly"],
+    "audienceLabel": "Cô chú lớn tuổi",
+    "severity": "high",
+    "icon": "video-off",
+    "keywords": ["Giả mặt video", "Mượn tiền gấp", "Tài khoản tên lạ"],
+    "mantra": "Thấy người thân nhắn mượn tiền trên mạng: Phải gọi số điện thoại thường để nghe tiếng thật.",
+    "signs": [
+      "Cuộc gọi video chỉ hiện mặt khoảng 3–5 giây, hình bị giật, mờ rồi tắt ngang lấy cớ 'mạng yếu'.",
+      "Nhắn tin hối chuyển tiền gấp để đóng viện phí, trả nợ hoặc mua hàng giùm.",
+      "Số tài khoản ngân hàng gửi qua lại mang TÊN NGƯỜI LẠ, không phải tên con cháu mình."
+    ],
+    "realStory": "Bác Hai ở gần chợ An Phú Đông thấy tài khoản Zalo giống hệt con trai gọi video, nghe loáng thoáng đúng giọng con kêu 'mẹ chuyển gấp 5 triệu cho bạn con giùm, mạng yếu quá'. May nhờ bác gọi lại số di động thường của con trai mới biết tài khoản Zalo kia đã bị kẻ gian chiếm.",
+    "immediateSteps": [
+      "Khoan chuyển tiền! Hãy bấm gọi lại bằng số điện thoại di động bình thường của con cháu.",
+      "Nhìn kỹ tên chủ tài khoản ngân hàng: khác tên người thân là dừng ngay.",
+      "Hỏi một câu chuyện riêng trong nhà mà chỉ hai người biết để kiểm tra."
+    ],
+    "updatedAt": "2026-12",
+    "source": "Cục An toàn thông tin"
+  },
+  {
+    "id": "gia-bill-chuyen-khoan-cho",
+    "title": "Đưa ảnh đã chuyển khoản giả khi mua hàng ở chợ, tiệm tạp hóa",
+    "shortSummary": "Lựa lúc quán đông, đưa ảnh chụp màn hình 'đã chuyển thành công' giả rồi vội lấy hàng đi.",
+    "audience": ["vendor"],
+    "audienceLabel": "Tiểu thương & Quán ăn",
+    "severity": "high",
+    "icon": "qr-code",
+    "keywords": ["Bill giả", "Quán đông khách", "Tiền chưa vào máy"],
+    "mantra": "Tiền chưa báo vào máy mình thì tuyệt đối chưa giao hàng.",
+    "signs": [
+      "Khách cố tình chọn lúc quán đông khách, hối 'lẹ giùm em đang vội' để chủ quán không kịp kiểm tra.",
+      "Đưa màn hình điện thoại có ảnh 'chuyển tiền thành công' nhưng chữ hơi mờ hoặc ngày giờ không khớp.",
+      "Hỏi lại thì khách nói 'chắc mạng ngân hàng chậm, chút nữa tiền vô'."
+    ],
+    "realStory": "Một tiệm tạp hóa trên đường Vườn Lài, An Phú Đông bán đơn hàng gần 1,2 triệu đồng. Khách quét mã QR xong giơ điện thoại cho xem tờ biên lai xanh lè rồi xách đồ lên xe phóng đi. Tối cộng sổ chủ quán mở app ngân hàng mới tá hỏa không có đồng nào vào.",
+    "immediateSteps": [
+      "Luôn mở ứng dụng ngân hàng trên điện thoại CỦA MÌNH (hoặc nghe loa báo tiền) thấy số dư tăng mới giao hàng.",
+      "Không tin ảnh chụp màn hình trên điện thoại của khách vì ảnh này làm giả rất dễ.",
+      "Nếu quán hay đông, anh chị nên bật thông báo nhận tiền bằng giọng nói hoặc loa QR để khỏi nhìn nhầm."
+    ],
+    "updatedAt": "2026-12",
+    "source": "Cảnh báo cộng đồng tiểu thương TP.HCM"
+  },
+  {
+    "id": "gia-moi-si-giao-hang-coc",
+    "title": "Giả mối bỏ sỉ hàng rẻ hoặc nhân viên giao hàng kêu chuyển cọc",
+    "shortSummary": "Chào hàng giá rẻ hoặc giả shipper đứng đầu hẻm, hối chuyển cọc trước rồi chặn số mất tăm.",
+    "audience": ["vendor"],
+    "audienceLabel": "Tiểu thương & Chủ tiệm",
+    "severity": "medium",
+    "icon": "package-x",
+    "keywords": ["Giả shipper", "Chào sỉ giá rẻ", "Bắt cọc trước"],
+    "mantra": "Hàng chưa tới tận tay, chưa kiểm tra thì không chuyển cọc cho người lạ.",
+    "signs": [
+      "Chào hàng giá rẻ hơn thị trường rất nhiều nhưng bắt chuyển cọc 30–50% mới chịu xuất kho.",
+      "Giả làm người giao hàng (shipper) gọi nói 'đang đứng đầu hẻm, anh chị chuyển khoản trước để em giao cho nhanh'.",
+      "Thúc giục chuyển tiền ngay kẻo người khác lấy mất suất hàng."
+    ],
+    "realStory": "Chị Lan bán nước giải khát ở An Phú Đông nhận cuộc gọi giả shipper quen, nói giao 10 thùng sữa và kêu chị chuyển trước 800 ngàn vì đang kẹt xe. Chị vừa chuyển xong thì gọi lại thuê bao không liên lạc được.",
+    "immediateSteps": [
+      "Chỉ trả tiền khi thấy tận mắt người giao hàng đứng trước quán và kiểm đủ hàng.",
+      "Nếu là mối quen đổi số điện thoại hoặc đổi số tài khoản, phải gọi số cũ kiểm tra lại.",
+      "Tuyệt đối không bấm vào link 'xác nhận đơn hàng' mà số lạ nhắn qua."
+    ],
+    "updatedAt": "2026-12",
+    "source": "Cổng cảnh báo an toàn thông tin"
+  },
+  {
+    "id": "viec-nhe-luong-cao-ctv",
+    "title": "Tuyển cộng tác viên 'việc nhẹ lương cao', bấm thích video kiếm tiền",
+    "shortSummary": "Trả hoa hồng vài đơn nhỏ ban đầu, sau đó dụ nạp tiền làm đơn lớn rồi báo lỗi chiếm đoạt.",
+    "audience": ["student_worker"],
+    "audienceLabel": "Sinh viên & Công nhân",
+    "severity": "high",
+    "icon": "briefcase",
+    "keywords": ["Việc nhẹ lương cao", "Cộng tác viên", "Nạp tiền gỡ vốn"],
+    "mantra": "Việc làm đàng hoàng KHÔNG BAO GIỜ bắt người đi làm phải bỏ tiền túi ra nạp trước.",
+    "signs": [
+      "Quảng cáo trên Facebook/TikTok: 'Ngồi nhà ngày kiếm 300–500 ngàn, không cần kinh nghiệm'.",
+      "1–2 lần đầu làm nhiệm vụ nhỏ được chuyển trả 50–100 ngàn rất đúng hẹn để tạo lòng tin.",
+      "Sau đó yêu cầu nạp tiền làm 'đơn hàng lớn', rồi báo lỗi thao tác và bắt nạp thêm mới cho rút tiền."
+    ],
+    "realStory": "Một bạn sinh viên trọ gần trường ở An Phú Đông muốn kiếm thêm tiền phụ ba mẹ. Ban đầu làm 2 nhiệm vụ được trả lời 120 ngàn. Tin tưởng nạp tiếp 4 triệu làm nhiệm vụ lớn thì bị báo 'sai cú pháp', đòi nạp thêm 8 triệu nữa mới chịu trả vốn.",
+    "immediateSteps": [
+      "Dừng nạp tiền ngay lập tức! Tuyệt đối không nạp thêm để 'gỡ vốn' vì càng nạp càng mất.",
+      "Chụp lại toàn bộ tin nhắn, số tài khoản đã chuyển và trình báo Công an.",
+      "Thoát khỏi các nhóm Telegram, Zalo mời chào kiếm tiền nhanh."
+    ],
+    "updatedAt": "2026-12",
+    "source": "Bộ Công an"
+  },
+  {
+    "id": "lua-coc-phong-tro-an-phu-dong",
+    "title": "Lừa tiền đặt cọc phòng trọ giá rẻ, phòng đẹp gần trường",
+    "shortSummary": "Đăng ảnh phòng đẹp máy lạnh giá siêu rẻ ở An Phú Đông, hối chuyển cọc giữ phòng rồi biến mất.",
+    "audience": ["student_worker"],
+    "audienceLabel": "Sinh viên & Công nhân",
+    "severity": "high",
+    "icon": "home",
+    "keywords": ["Cọc phòng trọ", "Giá siêu rẻ", "Không cho xem phòng"],
+    "mantra": "Chưa bước chân vào xem phòng thật, chưa gặp chủ nhà thì KHÔNG chuyển tiền cọc.",
+    "signs": [
+      "Hình phòng rất đẹp, có gác, máy lạnh nhưng giá chỉ 1,5–2 triệu/tháng.",
+      "Khi hẹn xem phòng thì kiếm cớ 'đang đi công tác', 'có người khác sắp cọc rồi, chuyển trước 500 ngàn giữ chỗ'.",
+      "Chỉ liên lạc qua Zalo/Facebook, né tránh gặp mặt trực tiếp hoặc không cho xem giấy tờ nhà."
+    ],
+    "realStory": "Đầu năm học mới, nhiều bạn sinh viên tìm trọ khu An Phú Đông thấy bài đăng phòng đẹp giá rẻ gần đường Nguyễn Thái Sơn nối dài – Vườn Lài. Vì sợ mất phòng, bạn chuyển cọc 1 triệu đồng; tới ngày hẹn dọn vào mới biết địa chỉ đó không có phòng cho thuê.",
+    "immediateSteps": [
+      "Phải tới tận nơi xem phòng, gặp mặt chủ trọ và kiểm tra kỹ khu trọ mới bàn chuyện cọc.",
+      "Rủ thêm bạn đi cùng khi đi xem phòng, ghi giấy đặt cọc rõ ràng có tên và chữ ký.",
+      "Tìm phòng qua kênh giới thiệu uy tín của Đoàn Thanh niên, Hội Sinh viên hoặc người quen tại địa phương."
+    ],
+    "updatedAt": "2026-12",
+    "source": "Khuyến cáo sinh viên & khu trọ"
+  },
+  {
+    "id": "gia-dien-luc-buu-dien",
+    "title": "Giả nhân viên Điện lực, Bưu điện dọa cắt điện hoặc giao hàng lỗi",
+    "shortSummary": "Dọa cắt điện sau 2 tiếng hoặc báo bưu phẩm lỗi, dụ kết bạn Zalo bấm link thanh toán giả.",
+    "audience": ["elderly", "vendor", "student_worker"],
+    "audienceLabel": "Mọi người dân",
+    "severity": "medium",
+    "icon": "zap",
+    "keywords": ["Dọa cắt điện", "Bưu phẩm lỗi", "Link thanh toán giả"],
+    "mantra": "Tiền điện, tiền nước chỉ đóng qua ứng dụng chính thức hoặc điểm thu quen, không đóng qua link người lạ gửi.",
+    "signs": [
+      "Gọi bằng số di động cá nhân báo 'chỉ còn 2 tiếng nữa sẽ cắt điện nhà cô chú'.",
+      "Kêu kết bạn Zalo với 'nhân viên kỹ thuật' để gửi hóa đơn hoặc hướng dẫn tải ứng dụng chăm sóc khách hàng lạ.",
+      "Yêu cầu đọc mã xác nhận OTP để 'hoàn tất gạch nợ'."
+    ],
+    "realStory": "Chú Tư ở khu phố tại An Phú Đông mới đóng tiền điện tuần trước nhưng vẫn bị số lạ gọi hù cắt điện. May chú bình tĩnh gọi hỏi người cháu kiểm tra lại trên app ngân hàng thấy đã đóng rồi nên không bị mắc lừa.",
+    "immediateSteps": [
+      "Tắt máy và tự mở ứng dụng ngân hàng, ví MoMo/ZaloPay hoặc gọi tổng đài Điện lực TP.HCM 1900545454 để kiểm tra.",
+      "Không kết bạn Zalo lạ và không cài thêm ứng dụng nào theo lời người gọi.",
+      "Nhớ rằng Điện lực không bao giờ bắt đọc mã OTP ngân hàng."
+    ],
+    "updatedAt": "2026-12",
+    "source": "Tổng công ty Điện lực TP.HCM & Cục ATTT"
+  },
+  {
+    "id": "vay-tien-nhanh-thu-phi",
+    "title": "Mời vay tiền nhanh lãi suất 0%, bắt đóng 'phí bảo hiểm hồ sơ' trước",
+    "shortSummary": "Duyệt vay dễ rồi báo sai số tài khoản, bắt đóng phí mở khóa trước mới cho rút tiền.",
+    "audience": ["student_worker", "vendor"],
+    "audienceLabel": "Công nhân, Sinh viên & Tiểu thương",
+    "severity": "high",
+    "icon": "banknote",
+    "keywords": ["Vay nhanh 0%", "Đóng phí trước", "Sai số tài khoản"],
+    "mantra": "Vay tiền mà bắt mình chuyển tiền trước cho họ thì 100% là lừa đảo.",
+    "signs": [
+      "Lời mời hấp dẫn: 'Giải ngân sau 15 phút, không cần gặp mặt, nợ xấu vẫn vay được'.",
+      "Gửi ảnh hợp đồng có dấu đỏ giả mạo ngân hàng lớn để tạo lòng tin.",
+      "Báo 'hồ sơ đã duyệt nhưng sai 1 số tài khoản', yêu cầu chuyển 10–20% số tiền vay để 'xác minh mở khóa'."
+    ],
+    "realStory": "Một anh công nhân kẹt tiền xoay xở cuối tháng đã điền thông tin vay 30 triệu trên mạng. Kẻ gian gửi ảnh báo tiền đã treo trên hệ thống, bắt anh chuyển trước 3 triệu 'phí bảo hiểm'. Anh vay mượn khắp nơi chuyển vào xong thì bị chặn liên lạc.",
+    "immediateSteps": [
+      "Dừng chuyển tiền ngay nếu bị đòi đóng phí trước khi nhận tiền vay.",
+      "Khi cần vay vốn, hãy tới trực tiếp quầy giao dịch ngân hàng hoặc tổ chức tín dụng hợp pháp.",
+      "Không chụp 2 mặt căn cước công dân gửi qua mạng cho người lạ."
+    ],
+    "updatedAt": "2026-12",
+    "source": "Bộ Công an"
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "skill-check-money",
+    "title": "Kiểm tra tiền đã thật sự vào tài khoản chưa (cho tiểu thương)",
+    "summary": "Giúp cô chú bán hàng không bị lừa bởi ảnh chụp màn hình chuyển khoản giả.",
+    "audienceLabel": "Tiểu thương & Chủ quán",
+    "icon": "wallet",
+    "keywords": ["Chống bill giả", "Kiểm tra máy mình", "Loa báo QR"],
+    "mantra": "Nhìn máy mình thấy tiền tăng mới tin, không nhìn máy khách.",
+    "steps": [
+      "Mở sẵn ứng dụng ngân hàng trên điện thoại của chính mình (hoặc bật thông báo tin nhắn tiền vào).",
+      "Nếu khách chuyển khoản liên ngân hàng mà chưa thấy báo ngay, mời khách đợi 1–2 phút và kiểm tra phần 'Lịch sử giao dịch' trên máy mình.",
+      "Nên bật tính năng 'Thông báo biến động số dư bằng giọng nói' miễn phí trên app ngân hàng hoặc dùng loa báo tiền QR khi quán đông."
+    ],
+    "tip": "Nếu khách hối 'em vội lắm, chụp hình rồi nè', cứ cười nhẹ và nói: 'Thông cảm nha, máy chị chưa báo ting ting nên chưa dám giao đồ'."
+  },
+  {
+    "id": "skill-2fa-zalo-fb",
+    "title": "Bật khóa 2 lớp cho Zalo và Facebook để khỏi bị lấy nick",
+    "summary": "Tránh cảnh kẻ xấu cướp nick Zalo/Facebook của mình rồi đi nhắn tin mượn tiền bà con, bạn bè.",
+    "audienceLabel": "Mọi người dùng",
+    "icon": "lock",
+    "keywords": ["Khóa 2 lớp", "Bảo vệ Zalo", "Chống cướp nick"],
+    "mantra": "Khóa 2 lớp giống như gắn thêm ổ khóa thứ 2 cho cửa nhà.",
+    "steps": [
+      "Trên Zalo: Vào Cá nhân (góc dưới phải) → Cài đặt (hình bánh răng) → Tài khoản và bảo mật → Bật 'Bảo mật 2 lớp' và 'Khóa Zalo' bằng mã PIN.",
+      "Trên Facebook: Vào Menu (3 gạch) → Cài đặt & quyền riêng tư → Cài đặt → Mật khẩu và bảo mật → Bật 'Xác thực 2 yếu tố' bằng tin nhắn hoặc ứng dụng.",
+      "Đặt mật khẩu khác ngày sinh, khác số điện thoại (ví dụ ghép 1 câu ngắn dễ nhớ kèm số)."
+    ],
+    "tip": "Nếu thấy tin nhắn báo 'Có người vừa đăng nhập Zalo/Facebook của bạn ở nơi lạ', bấm 'Từ chối' và đổi mật khẩu ngay."
+  },
+  {
+    "id": "skill-spot-fake-link",
+    "title": "3 mẹo nhìn nhanh biết ngay đường link giả",
+    "summary": "Chỉ mất 5 giây nhìn kỹ dòng chữ của đường link trước khi bấm vào.",
+    "audienceLabel": "Mọi người dùng",
+    "icon": "link",
+    "keywords": ["Đuôi .gov.vn", "Tránh link rút gọn", "5 giây kiểm tra"],
+    "mantra": "Link cơ quan nhà nước thật luôn kết thúc bằng đuôi .gov.vn",
+    "steps": [
+      "Nhìn phần đuôi của đường link: Trang chính thức của Nhà nước Việt Nam luôn có đuôi '.gov.vn' (ví dụ: dichvucong.gov.vn). Nếu thấy '.com', '.xyz', '.top', '.vip' hay chữ lạ là giả.",
+      "Cẩn thận với link có tên gần giống ngân hàng nhưng thêm ký tự lạ, ví dụ 'vietcombank-quatang.com' là trang giả.",
+      "Không bấm vào link rút gọn kiểu 'bit.ly/...' do số lạ nhắn tới mời nhận quà hay đóng tiền phạt."
+    ],
+    "tip": "Nếu lỡ bấm vào link lạ mà thấy hiện trang kêu nhập số tài khoản, mật khẩu hoặc mã OTP, hãy thoát ra ngay lập tức!"
+  },
+  {
+    "id": "skill-report-156-5656",
+    "title": "Cách báo số điện thoại, tin nhắn lừa đảo miễn phí qua 156 và 5656",
+    "summary": "Giúp cơ quan chức năng chặn sớm các số điện thoại chuyên đi lừa bà con.",
+    "audienceLabel": "Mọi người dùng",
+    "icon": "phone-forwarded",
+    "keywords": ["Miễn phí", "Gọi/nhắn 156", "Nhắn 5656"],
+    "mantra": "Gặp số lừa đảo: Cúp máy, chặn số, rồi báo về 156 hoặc 5656.",
+    "steps": [
+      "Báo cuộc gọi lừa đảo: Gọi miễn phí tới số 156 (nhấn phím theo hướng dẫn) hoặc nhắn tin theo cú pháp: LD [Số điện thoại lừa đảo] [Nội dung] gửi 156.",
+      "Báo tin nhắn lừa đảo: Soạn tin miễn phí theo cú pháp: LD [Số gửi tin] [Nội dung tin nhắn] gửi 5656.",
+      "Chặn số đó ngay trên điện thoại của mình để họ không gọi làm phiền nữa."
+    ],
+    "tip": "Cả 2 đầu số 156 và 5656 đều hoàn toàn miễn phí tin nhắn và cuộc gọi theo quy định của Bộ Thông tin & Truyền thông."
+  },
+  {
+    "id": "skill-elderly-daily-habits",
+    "title": "Mẹo nhỏ giúp cô chú lớn tuổi nghe gọi an toàn hơn mỗi ngày",
+    "summary": "3 thói quen đơn giản giúp cô chú bình tĩnh trước mọi cuộc gọi lạ.",
+    "audienceLabel": "Cô chú lớn tuổi",
+    "icon": "heart-handshake",
+    "keywords": ["Chậm lại 5 phút", "Hỏi con cháu", "Không đọc OTP"],
+    "mantra": "Gặp chuyện gấp liên quan tới tiền bạc: Hỏi con cháu trước khi làm.",
+    "steps": [
+      "Luôn giữ quy tắc 'chậm lại 5 phút': Dù người gọi nói chuyện gì gấp tới đâu, cứ cúp máy đi uống ngụm nước rồi gọi hỏi con cháu hoặc hàng xóm.",
+      "Lưu sẵn số điện thoại thật của con cháu, Công an phường và 113 vào danh bạ với tên dễ tìm.",
+      "Tuyệt đối không đọc to mật khẩu, số thẻ ngân hàng hay mã OTP qua điện thoại cho bất kỳ ai."
+    ],
+    "tip": "Cô chú có thể nhờ con cháu cài sẵn ứng dụng 'Lá Chắn Số' này ra màn hình chính điện thoại để cần là mở lên xem ngay, không cần mạng cũng xem được."
+  },
+  {
+    "id": "skill-safe-rent-buy",
+    "title": "Nhớ kỹ trước khi đặt cọc phòng trọ hoặc mua đồ trên mạng",
+    "summary": "Bảo vệ tiền mồ hôi nước mắt của sinh viên và công nhân khi tìm trọ, mua sắm.",
+    "audienceLabel": "Sinh viên & Công nhân",
+    "icon": "home",
+    "keywords": ["Xem phòng thật", "Trả tiền khi nhận (COD)", "Tránh cọc vội"],
+    "mantra": "Thấy tận mắt phòng trọ, gặp tận mặt chủ nhà mới xuống tiền.",
+    "steps": [
+      "Với phòng trọ: Phải tới xem phòng trực tiếp, hỏi thăm người đang ở trong dãy trọ xem chủ nhà là ai rồi mới đặt cọc.",
+      "Với đồ mua trên mạng: Ưu tiên chọn 'Nhận hàng, kiểm tra hàng rồi mới trả tiền' (COD), hạn chế chuyển khoản trước cho người bán lạ.",
+      "Kiểm tra kỹ trang Facebook/Zalo người bán: Nếu nick mới tạo, không có bình luận thật hoặc tắt bình luận thì nên né."
+    ],
+    "tip": "Đừng vì thấy chữ 'giảm giá 80%' hay 'giá rẻ bất ngờ' mà vội chuyển cọc, vì tiền ra khỏi túi rồi rất khó lấy lại."
+  }
+]

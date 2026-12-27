@@ -1,0 +1,98 @@
+[
+  {
+    "id": "police-113",
+    "name": "Cảnh sát phản ứng nhanh 113",
+    "number": "113",
+    "displayNumber": "113",
+    "category": "police",
+    "note": "Gọi miễn phí 24/7 khi bị đe dọa hoặc cần hỗ trợ khẩn cấp."
+  },
+  {
+    "id": "police-apd",
+    "name": "Công an Phường An Phú Đông",
+    "number": "113",
+    "displayNumber": "Trụ sở P. An Phú Đông, Q.12 (Hoặc gọi 113)",
+    "category": "police",
+    "note": "Khi cần trình báo trực tiếp vụ việc lừa đảo tại địa bàn, bà con mang theo ảnh chụp màn hình và biên lai chuyển tiền tới Công an Phường An Phú Đông (số điện thoại trực ban cập nhật tại bảng tin phường)."
+  },
+  {
+    "id": "report-156",
+    "name": "Tổng đài báo cuộc gọi rác, lừa đảo",
+    "number": "156",
+    "displayNumber": "156",
+    "category": "report",
+    "note": "Gọi hoặc nhắn tin miễn phí để báo số điện thoại giả danh, lừa đảo."
+  },
+  {
+    "id": "report-5656",
+    "name": "Tổng đài báo tin nhắn lừa đảo",
+    "number": "5656",
+    "displayNumber": "5656",
+    "category": "report",
+    "note": "Nhắn miễn phí: LD [Số gửi] [Nội dung] gửi 5656."
+  },
+  {
+    "id": "bank-vcb",
+    "name": "Vietcombank (Khóa thẻ / tài khoản)",
+    "number": "1900545413",
+    "displayNumber": "1900 545 413",
+    "category": "bank",
+    "note": "Tổng đài hỗ trợ khóa thẻ khẩn cấp 24/7."
+  },
+  {
+    "id": "bank-bidv",
+    "name": "BIDV (Khóa thẻ / tài khoản)",
+    "number": "19009247",
+    "displayNumber": "1900 9247",
+    "category": "bank",
+    "note": "Tổng đài hỗ trợ khóa thẻ khẩn cấp 24/7."
+  },
+  {
+    "id": "bank-agribank",
+    "name": "Agribank (Khóa thẻ / tài khoản)",
+    "number": "1900558818",
+    "displayNumber": "1900 558 818",
+    "category": "bank",
+    "note": "Tổng đài hỗ trợ khóa thẻ khẩn cấp 24/7."
+  },
+  {
+    "id": "bank-vietinbank",
+    "name": "VietinBank (Khóa thẻ / tài khoản)",
+    "number": "1900558868",
+    "displayNumber": "1900 558 868",
+    "category": "bank",
+    "note": "Tổng đài hỗ trợ khóa thẻ khẩn cấp 24/7."
+  },
+  {
+    "id": "bank-mbbank",
+    "name": "MB Bank (Khóa thẻ / tài khoản)",
+    "number": "1900545426",
+    "displayNumber": "1900 545 426",
+    "category": "bank",
+    "note": "Tổng đài hỗ trợ khóa thẻ khẩn cấp 24/7."
+  },
+  {
+    "id": "bank-tcb",
+    "name": "Techcombank (Khóa thẻ / tài khoản)",
+    "number": "1800588822",
+    "displayNumber": "1800 588 822",
+    "category": "bank",
+    "note": "Tổng đài miễn phí hỗ trợ khóa thẻ 24/7."
+  },
+  {
+    "id": "bank-acb",
+    "name": "ACB (Khóa thẻ / tài khoản)",
+    "number": "1900545486",
+    "displayNumber": "1900 545 486",
+    "category": "bank",
+    "note": "Tổng đài hỗ trợ khóa thẻ khẩn cấp 24/7."
+  },
+  {
+    "id": "wallet-momo",
+    "name": "Ví MoMo (Khóa ví khẩn cấp)",
+    "number": "1900545441",
+    "displayNumber": "1900 545 441",
+    "category": "bank",
+    "note": "Tổng đài hỗ trợ khóa ví MoMo khi nghi bị lộ tài khoản."
+  }
+]
