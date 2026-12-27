@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import type { CommunityReport } from '../types';
 import { addReport, clearReports, getReports } from '../services/reportService';
+import { getPublicShareUrl } from '../services/dataService';
 
 const REPORT_CATEGORIES = [
   'Cuộc gọi giả danh',
@@ -36,8 +37,7 @@ export function CommunityTab() {
 
   const [shopName, setShopName] = useState('');
 
-  const shareUrl =
-    typeof window !== 'undefined' ? window.location.origin : 'https://lachanso.vn';
+  const shareUrl = getPublicShareUrl();
 
   const handleFillDemo = () => {
     setCategory('Chuyển khoản / Bill giả');

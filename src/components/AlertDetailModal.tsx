@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { X, Volume2, Square, Share2, Check, AlertCircle, Loader2 } from 'lucide-react';
 import type { AlertItem } from '../types';
 import { speakVietnamese, stopSpeaking } from '../services/speechService';
+import { getPublicShareUrl } from '../services/dataService';
 
 interface AlertDetailModalProps {
   alert: AlertItem;
@@ -67,7 +68,7 @@ export function AlertDetailModal({ alert, onClose }: AlertDetailModalProps) {
   };
 
   const handleCopyForZalo = async () => {
-    const shareText = `⚠️ CẢNH BÁO CHO GIA ĐÌNH MÌNH (Lá Chắn Số - An Phú Đông):\n\n📌 ${alert.title}\n🏷️ Từ khóa: ${alert.keywords.join(' • ')}\n💡 Nhớ kỹ: "${alert.mantra}"\n\n✅ Cách xử lý ngay:\n- ${alert.immediateSteps.join('\n- ')}\n\n👉 Xem thêm sổ tay miễn phí tại: ${window.location.origin}`;
+    const shareText = `⚠️ CẢNH BÁO CHO GIA ĐÌNH MÌNH (Lá Chắn Số - An Phú Đông):\n\n📌 ${alert.title}\n🏷️ Từ khóa: ${alert.keywords.join(' • ')}\n💡 Nhớ kỹ: "${alert.mantra}"\n\n✅ Cách xử lý ngay:\n- ${alert.immediateSteps.join('\n- ')}\n\n👉 Xem thêm sổ tay miễn phí tại: ${getPublicShareUrl()}`;
     try {
       await navigator.clipboard.writeText(shareText);
       setCopied(true);

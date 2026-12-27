@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { X, Copy, Check, Smartphone } from 'lucide-react';
+import { getPublicShareUrl } from '../services/dataService';
 
 interface QrShareModalProps {
   onClose: () => void;
@@ -8,8 +9,7 @@ interface QrShareModalProps {
 
 export function QrShareModal({ onClose }: QrShareModalProps) {
   const [copied, setCopied] = useState(false);
-  const currentUrl =
-    typeof window !== 'undefined' ? window.location.href : 'https://lachanso.vn';
+  const currentUrl = getPublicShareUrl();
 
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
@@ -62,6 +62,9 @@ export function QrShareModal({ onClose }: QrShareModalProps) {
         <div className="mx-auto mt-4 inline-flex rounded-2xl border border-slate-200 bg-white p-4 shadow-inner">
           <QRCodeSVG value={currentUrl} size={196} level="M" />
         </div>
+        <p className="mt-2 break-all text-xs font-semibold text-blue-700">
+          {currentUrl}
+        </p>
 
         <button
           type="button"
