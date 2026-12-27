@@ -17,7 +17,13 @@ import {
   QUICK_CHIPS,
   type QuickSolution,
 } from '../services/quickHelpService';
-import { speakVietnamese, stopSpeaking } from '../services/speechService';
+import {
+  getSpeechSpeed,
+  setSpeechSpeed,
+  speakVietnamese,
+  stopSpeaking,
+  type SpeechSpeedOption,
+} from '../services/speechService';
 
 interface QuickSolutionBoxProps {
   alerts: AlertItem[];
@@ -36,6 +42,13 @@ export function QuickSolutionBox({
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [loadingId, setLoadingId] = useState<string | null>(null);
   const [speechNotice, setSpeechNotice] = useState<string | null>(null);
+  const [speed, setSpeed] = useState<SpeechSpeedOption>(() => getSpeechSpeed());
+
+  const cycleSpeed = () => {
+    const next: SpeechSpeedOption = speed === 0.9 ? 1.1 : speed === 1.1 ? 1.3 : 0.9;
+    setSpeed(next);
+    setSpeechSpeed(next);
+  };
 
   const solutions = useMemo(
     () => findQuickSolutions(query, alerts, skills),
@@ -239,32 +252,42 @@ export function QuickSolutionBox({
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => handleToggleSpeak(sol)}
-                      className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold shadow-sm transition ${
-                        isSpeaking
-                          ? 'bg-red-600 text-white'
-                          : 'bg-white text-[#0F294A] hover:bg-slate-100'
-                      }`}
-                    >
-                      {loadingId === sol.id ? (
-                        <>
-                          <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                          <span>Đang tạo giọng...</span>
-                        </>
-                      ) : isSpeaking ? (
-                        <>
-                          <Square className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Dừng đọc</span>
-                        </>
-                      ) : (
-                        <>
-                          <Volume2 className="h-4 w-4 text-blue-700" aria-hidden="true" />
-                          <span>Nghe đọc nhanh</span>
-                        </>
-                      )}
-                    </button>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={cycleSpeed}
+                          title="Đổi tốc độ đọc"
+                          className="min-h-[38px] rounded-xl bg-white px-2.5 py-1.5 text-xs font-extrabold text-[#0F294A] shadow-sm hover:bg-slate-100"
+                        >
+                          {speed}x
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleToggleSpeak(sol)}
+                          className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold shadow-sm transition ${
+                            isSpeaking
+                              ? 'bg-red-600 text-white'
+                              : 'bg-white text-[#0F294A] hover:bg-slate-100'
+                          }`}
+                        >
+                          {loadingId === sol.id ? (
+                            <>
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                              <span>Đang tạo giọng...</span>
+                            </>
+                          ) : isSpeaking ? (
+                            <>
+                              <Square className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>Dừng đọc</span>
+                            </>
+                          ) : (
+                            <>
+                              <Volume2 className="h-4 w-4 text-blue-700" aria-hidden="true" />
+                              <span>Nghe đọc nhanh</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
                   </div>
 
                   <p className="mt-3 rounded-xl bg-white p-3 text-sm font-extrabold text-[#0F294A] shadow-sm">

@@ -197,7 +197,7 @@ async function fetchChunkAudioUrl(
       });
 
       const interaction = await client.interactions.create({
-        model: 'gemini-3.8-flash-tts',
+        model: 'gemini-3.8-flash-lite-tts',
         input: [
           {
             type: 'user_input',
@@ -434,6 +434,28 @@ function playNativeSpeech(
     synth.resume();
     synth.speak(utterance);
   }, 60);
+}
+
+/**
+ * Tải sẵn đoạn âm thanh đầu tiên ở chế độ nền khi người dùng vừa mở thẻ cảnh báo,
+ * giúp khi bấm nút "Nghe đọc" sẽ phát tiếng ngay lập tức (gần như 0 giây chờ).
+ */
+export function prefetchVietnameseSpeech(rawText: string): void {
+  if (typeof window === 'undefined') return;
+  const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
+  if (!isOnline) return;
+
+  const cleaned = prepareSpeechText(rawText);
+  if (!cleaned) return;
+
+  const chunks = splitSpeechChunks(cleaned);
+  if (chunks.length === 0) return;
+
+  const voice = getGeminiVoice();
+  const apiKey = getGeminiApiKey();
+  void fetchChunkAudioUrl(chunks[0], voice, apiKey).catch(() => {
+    // Bỏ qua lỗi khi tải nền
+  });
 }
 
 /**

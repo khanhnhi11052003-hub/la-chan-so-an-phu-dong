@@ -3,6 +3,7 @@ import { X, Volume2, Square, Share2, Check, AlertCircle, Loader2 } from 'lucide-
 import type { AlertItem } from '../types';
 import {
   getSpeechSpeed,
+  prefetchVietnameseSpeech,
   setSpeechSpeed,
   speakVietnamese,
   stopSpeaking,
@@ -21,6 +22,17 @@ export function AlertDetailModal({ alert, onClose }: AlertDetailModalProps) {
   const [speechNotice, setSpeechNotice] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [speed, setSpeed] = useState<SpeechSpeedOption>(() => getSpeechSpeed());
+
+  useEffect(() => {
+    const firstPart = [
+      alert.title,
+      'Câu nhớ nhanh: ' + alert.mantra,
+      'Dấu hiệu dễ thấy: ' + alert.signs.join('. '),
+      'Chuyện thực tế: ' + alert.realStory,
+      '3 việc cần làm ngay: ' + alert.immediateSteps.join('. '),
+    ].join('. ');
+    prefetchVietnameseSpeech(firstPart);
+  }, [alert]);
 
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {

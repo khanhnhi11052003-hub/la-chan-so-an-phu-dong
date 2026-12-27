@@ -17,7 +17,13 @@ import {
   Loader2,
 } from 'lucide-react';
 import type { SkillItem } from '../types';
-import { speakVietnamese, stopSpeaking } from '../services/speechService';
+import {
+  getSpeechSpeed,
+  setSpeechSpeed,
+  speakVietnamese,
+  stopSpeaking,
+  type SpeechSpeedOption,
+} from '../services/speechService';
 
 interface SkillsTabProps {
   skills: SkillItem[];
@@ -47,6 +53,13 @@ export function SkillsTab({ skills }: SkillsTabProps) {
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [loadingId, setLoadingId] = useState<string | null>(null);
   const [speechNotice, setSpeechNotice] = useState<string | null>(null);
+  const [speed, setSpeed] = useState<SpeechSpeedOption>(() => getSpeechSpeed());
+
+  const cycleSpeed = () => {
+    const next: SpeechSpeedOption = speed === 0.9 ? 1.1 : speed === 1.1 ? 1.3 : 0.9;
+    setSpeed(next);
+    setSpeechSpeed(next);
+  };
 
   const toggleItem = (id: string) => {
     if (speakingId && speakingId !== id) {
@@ -173,32 +186,42 @@ export function SkillsTab({ skills }: SkillsTabProps) {
                     <p className="text-sm font-bold text-[#0F294A]">
                       "{skill.mantra}"
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => handleSpeak(skill)}
-                      className={`inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
-                        isSpeaking
-                          ? 'bg-red-600 text-white'
-                          : 'bg-white text-[#0F294A] shadow-sm hover:bg-amber-50'
-                      }`}
-                    >
-                      {loadingId === skill.id ? (
-                        <>
-                          <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                          <span>Đang tạo giọng...</span>
-                        </>
-                      ) : isSpeaking ? (
-                        <>
-                          <Square className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Dừng đọc</span>
-                        </>
-                      ) : (
-                        <>
-                          <Volume2 className="h-4 w-4 text-blue-700" aria-hidden="true" />
-                          <span>Nghe đọc</span>
-                        </>
-                      )}
-                    </button>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={cycleSpeed}
+                        title="Đổi tốc độ đọc"
+                        className="min-h-[40px] rounded-xl bg-white px-2.5 py-1.5 text-xs font-extrabold text-[#0F294A] shadow-sm hover:bg-amber-50"
+                      >
+                        {speed}x
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleSpeak(skill)}
+                        className={`inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+                          isSpeaking
+                            ? 'bg-red-600 text-white'
+                            : 'bg-white text-[#0F294A] shadow-sm hover:bg-amber-50'
+                        }`}
+                      >
+                        {loadingId === skill.id ? (
+                          <>
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                            <span>Đang tạo giọng...</span>
+                          </>
+                        ) : isSpeaking ? (
+                          <>
+                            <Square className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>Dừng đọc</span>
+                          </>
+                        ) : (
+                          <>
+                            <Volume2 className="h-4 w-4 text-blue-700" aria-hidden="true" />
+                            <span>Nghe đọc</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
 
                   <ol className="space-y-2.5">

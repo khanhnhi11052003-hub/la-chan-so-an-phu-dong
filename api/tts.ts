@@ -45,7 +45,7 @@ export async function POST(request: Request): Promise<Response> {
     const client = getClient(apiKey);
 
     const interaction = await client.interactions.create({
-      model: 'gemini-3.8-flash-tts',
+      model: 'gemini-3.8-flash-lite-tts',
       input: [
         {
           type: 'user_input',
