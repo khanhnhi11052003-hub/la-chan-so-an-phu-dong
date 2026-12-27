@@ -3,6 +3,20 @@ import { GoogleGenAI } from '@google/genai';
 const EXPRESSIVE_VI_STYLE =
   'warm, expressive, empathetic, natural Vietnamese community host voice, speaking gently and clearly with natural pauses so elderly listeners and families feel reassured and easily understand';
 
+let cachedClient: GoogleGenAI | null = null;
+let cachedApiKey = '';
+
+function getClient(apiKey: string): GoogleGenAI {
+  if (!cachedClient || cachedApiKey !== apiKey) {
+    cachedClient = new GoogleGenAI({
+      apiKey,
+      httpOptions: { apiVersion: 'v1beta' },
+    });
+    cachedApiKey = apiKey;
+  }
+  return cachedClient;
+}
+
 export async function POST(request: Request): Promise<Response> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) {
@@ -24,14 +38,11 @@ export async function POST(request: Request): Promise<Response> {
     return Response.json({ error: 'EMPTY_TEXT' }, { status: 400 });
   }
 
-  const text = rawText.slice(0, 2500);
+  const text = rawText.slice(0, 1200);
   const voice = body.voice === 'Puck' ? 'Puck' : 'Kore';
 
   try {
-    const client = new GoogleGenAI({
-      apiKey,
-      httpOptions: { apiVersion: 'v1beta' },
-    });
+    const client = getClient(apiKey);
 
     const interaction = await client.interactions.create({
       model: 'gemini-3.8-flash-tts',
@@ -81,7 +92,7 @@ export async function POST(request: Request): Promise<Response> {
       {
         error: isAuthError ? 'INVALID_API_KEY' : 'TTS_FAILED',
         message: isAuthError
-          ? 'GEMINI_API_KEY trên Vercel không hợp lệ (cần khóa AIza... từ Google AI Studio).'
+          ? 'GEMINI_API_KEY trên Vercel không hợp lệ (cần mã AIza... từ Google AI Studio).'
           : 'Không tạo được giọng đọc lúc này.',
       },
       { status: isAuthError ? 401 : 500 }

@@ -15,6 +15,7 @@ const SILENT_WAV_DATA_URL =
   'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 
 const audioUrlCache = new Map<string, string>();
+const inflightRequests = new Map<string, Promise<string>>();
 
 let cachedVoices: SpeechSynthesisVoice[] = [];
 let activeUtterance: SpeechSynthesisUtterance | null = null;
@@ -95,6 +96,29 @@ function prepareSpeechText(raw: string): string {
     .trim();
 }
 
+/**
+ * Chia văn bản dài thành các đoạn vừa phải:
+ * - Đoạn 1 ngắn (<= 180 ký tự) để phát tiếng sớm nhất có thể.
+ * - Các đoạn sau <= 360 ký tự để tránh quá thời gian chờ trên mạng 4G và tải trước khi đoạn trước đang phát.
+ */
+function splitSpeechChunks(text: string): string[] {
+  const sentences = text.split(/(?<=[.!?])\s+/);
+  const chunks: string[] = [];
+  let current = '';
+
+  for (const sentence of sentences) {
+    const limit = chunks.length === 0 ? 180 : 360;
+    if ((current + ' ' + sentence).trim().length <= limit) {
+      current = (current + ' ' + sentence).trim();
+    } else {
+      if (current) chunks.push(current);
+      current = sentence.length > 420 ? sentence.slice(0, 420) : sentence;
+    }
+  }
+  if (current) chunks.push(current);
+  return chunks.length > 0 ? chunks : [text];
+}
+
 function base64ToAudioUrl(base64Data: string, mimeType: string): string {
   const binaryString = atob(base64Data);
   const len = binaryString.length;
@@ -128,55 +152,20 @@ function createUnlockedAudioElement(): HTMLAudioElement {
   return audioEl;
 }
 
-async function playAudioUrl(
-  audioEl: HTMLAudioElement,
-  audioUrl: string,
-  sessionId: number,
-  onEnd: () => void,
-  onError: (message: string) => void
-): Promise<void> {
-  if (sessionId !== speechSessionId) return;
-
-  activeAudio = audioEl;
-  audioEl.onended = () => {
-    if (sessionId !== speechSessionId) return;
-    activeAudio = null;
-    onEnd();
-  };
-  audioEl.onerror = () => {
-    if (sessionId !== speechSessionId) return;
-    activeAudio = null;
-    onError('Không phát được âm thanh trên trình duyệt này.');
-  };
-
-  audioEl.src = audioUrl;
-  audioEl.currentTime = 0;
-
-  try {
-    await audioEl.play();
-  } catch {
-    if (sessionId !== speechSessionId) return;
-    activeAudio = null;
-    onError('Trình duyệt đang chặn phát âm thanh. Bà con bấm lại nút Nghe đọc nhé.');
-  }
-}
-
-async function playWithDirectGeminiTts(
-  text: string,
-  apiKey: string,
+async function fetchChunkAudioUrl(
+  chunk: string,
   voice: GeminiVoiceOption,
-  sessionId: number,
-  audioEl: HTMLAudioElement,
-  onEnd: () => void,
-  onError: (message: string) => void,
-  onLoadingChange?: (loading: boolean) => void
-): Promise<void> {
-  const cacheKey = `${voice}:${text}`;
-  let audioUrl = audioUrlCache.get(cacheKey);
+  apiKey: string
+): Promise<string> {
+  const cacheKey = `${voice}:${chunk}`;
+  const cached = audioUrlCache.get(cacheKey);
+  if (cached) return cached;
 
-  if (!audioUrl) {
-    onLoadingChange?.(true);
-    try {
+  const existingInflight = inflightRequests.get(cacheKey);
+  if (existingInflight) return existingInflight;
+
+  const task = (async () => {
+    if (apiKey) {
       const { GoogleGenAI } = await import('@google/genai');
       const client = new GoogleGenAI({
         apiKey,
@@ -191,7 +180,7 @@ async function playWithDirectGeminiTts(
             content: [
               {
                 type: 'text',
-                text,
+                text: chunk,
                 annotations: [
                   {
                     type: 'speech_metadata',
@@ -208,57 +197,23 @@ async function playWithDirectGeminiTts(
         },
       });
 
-      if (sessionId !== speechSessionId) {
-        onLoadingChange?.(false);
-        return;
-      }
-
       const audioOutput = interaction.output_audio;
       if (!audioOutput?.data) {
         throw new Error('EMPTY_AUDIO');
       }
 
-      audioUrl = base64ToAudioUrl(
+      const url = base64ToAudioUrl(
         audioOutput.data,
         audioOutput.mime_type || 'audio/wav'
       );
-      audioUrlCache.set(cacheKey, audioUrl);
-    } catch {
-      onLoadingChange?.(false);
-      if (sessionId !== speechSessionId) return;
-      onError(
-        'Không tạo được giọng đọc Gemini. Bạn kiểm tra lại API Key (bắt đầu bằng AIza...) trong nút "Giọng AI" nhé.'
-      );
-      return;
+      audioUrlCache.set(cacheKey, url);
+      return url;
     }
-    onLoadingChange?.(false);
-  }
 
-  await playAudioUrl(audioEl, audioUrl, sessionId, onEnd, onError);
-}
-
-async function playViaServerTts(
-  text: string,
-  voice: GeminiVoiceOption,
-  sessionId: number,
-  audioEl: HTMLAudioElement,
-  onEnd: () => void,
-  onError: (message: string) => void,
-  onLoadingChange?: (loading: boolean) => void
-): Promise<void> {
-  const cacheKey = `${voice}:${text}`;
-  const cached = audioUrlCache.get(cacheKey);
-  if (cached) {
-    await playAudioUrl(audioEl, cached, sessionId, onEnd, onError);
-    return;
-  }
-
-  onLoadingChange?.(true);
-  try {
     const res = await fetch('/api/tts', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text, voice }),
+      body: JSON.stringify({ text: chunk, voice }),
     });
 
     if (!res.ok) {
@@ -268,32 +223,9 @@ async function playViaServerTts(
       } catch {
         // Bỏ qua
       }
-
-      onLoadingChange?.(false);
-      if (sessionId !== speechSessionId) return;
-
-      // Nếu khóa trên Vercel bị sai thì báo rõ ngay, không âm thầm đọc bằng giọng máy
-      if (errPayload.error === 'INVALID_API_KEY') {
-        onError(
-          errPayload.message ||
-            'GEMINI_API_KEY trên Vercel không hợp lệ (cần mã AIza... từ Google AI Studio).'
-        );
-        return;
-      }
-
-      // Trường hợp đang chạy localhost (404) hoặc chưa cài Key trên Vercel (503) → fallback giọng máy nếu có
-      const hasSynth = 'speechSynthesis' in window;
-      const viVoice = hasSynth ? findVietnameseVoice() : undefined;
-      if (hasSynth && viVoice) {
-        playNativeSpeech(text, viVoice, sessionId, onEnd, onError);
-        return;
-      }
-
-      onError(
-        errPayload.message ||
-          'Chưa bật giọng đọc Gemini AI trên máy chủ. Bạn bấm nút "Giọng AI" để nhập Gemini API Key nghe thử nhé!'
-      );
-      return;
+      const err = new Error(errPayload.message || `HTTP_${res.status}`);
+      (err as Error & { code?: string }).code = errPayload.error || `HTTP_${res.status}`;
+      throw err;
     }
 
     const data = (await res.json()) as { audioBase64?: string; mimeType?: string };
@@ -301,30 +233,126 @@ async function playViaServerTts(
       throw new Error('EMPTY_AUDIO');
     }
 
-    if (sessionId !== speechSessionId) {
-      onLoadingChange?.(false);
-      return;
-    }
-
-    const audioUrl = base64ToAudioUrl(
+    const url = base64ToAudioUrl(
       data.audioBase64,
       data.mimeType || 'audio/wav'
     );
-    audioUrlCache.set(cacheKey, audioUrl);
-    onLoadingChange?.(false);
-    await playAudioUrl(audioEl, audioUrl, sessionId, onEnd, onError);
-  } catch {
-    onLoadingChange?.(false);
-    if (sessionId !== speechSessionId) return;
+    audioUrlCache.set(cacheKey, url);
+    return url;
+  })();
 
-    const hasSynth = 'speechSynthesis' in window;
-    const viVoice = hasSynth ? findVietnameseVoice() : undefined;
-    if (hasSynth && viVoice) {
-      playNativeSpeech(text, viVoice, sessionId, onEnd, onError);
+  inflightRequests.set(cacheKey, task);
+  try {
+    return await task;
+  } finally {
+    inflightRequests.delete(cacheKey);
+  }
+}
+
+function playSingleAudioUrl(
+  audioEl: HTMLAudioElement,
+  audioUrl: string,
+  sessionId: number
+): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (sessionId !== speechSessionId) {
+      resolve();
       return;
     }
 
-    onError('Không kết nối được tới dịch vụ giọng đọc. Bà con kiểm tra lại mạng nhé.');
+    activeAudio = audioEl;
+    audioEl.onended = () => {
+      if (sessionId !== speechSessionId) return;
+      resolve();
+    };
+    audioEl.onerror = () => {
+      if (sessionId !== speechSessionId) return;
+      reject(new Error('AUDIO_PLAY_ERROR'));
+    };
+
+    audioEl.src = audioUrl;
+    audioEl.currentTime = 0;
+
+    audioEl.play().catch(() => {
+      if (sessionId !== speechSessionId) {
+        resolve();
+        return;
+      }
+      reject(new Error('AUDIO_BLOCKED'));
+    });
+  });
+}
+
+async function playChunkedGeminiTts(
+  fullText: string,
+  apiKey: string,
+  voice: GeminiVoiceOption,
+  sessionId: number,
+  audioEl: HTMLAudioElement,
+  onEnd: () => void,
+  onError: (message: string) => void,
+  onLoadingChange?: (loading: boolean) => void
+): Promise<void> {
+  const chunks = splitSpeechChunks(fullText);
+
+  try {
+    for (let i = 0; i < chunks.length; i += 1) {
+      if (sessionId !== speechSessionId) return;
+
+      const cacheKey = `${voice}:${chunks[i]}`;
+      const isCached = audioUrlCache.has(cacheKey);
+      if (!isCached) onLoadingChange?.(true);
+
+      const url = await fetchChunkAudioUrl(chunks[i], voice, apiKey);
+      onLoadingChange?.(false);
+
+      if (sessionId !== speechSessionId) return;
+
+      // Trong lúc đang phát đoạn i, tải trước đoạn i + 1 ở chế độ nền để nối mượt mà không bị chờ
+      if (i + 1 < chunks.length) {
+        void fetchChunkAudioUrl(chunks[i + 1], voice, apiKey).catch(() => {});
+      }
+
+      await playSingleAudioUrl(audioEl, url, sessionId);
+    }
+
+    if (sessionId === speechSessionId) {
+      activeAudio = null;
+      onEnd();
+    }
+  } catch (err) {
+    onLoadingChange?.(false);
+    if (sessionId !== speechSessionId) return;
+    activeAudio = null;
+
+    const code = (err as Error & { code?: string }).code;
+    const msg = err instanceof Error ? err.message : '';
+
+    if (code === 'INVALID_API_KEY') {
+      onError(msg);
+      return;
+    }
+
+    if (msg === 'AUDIO_BLOCKED') {
+      onError('Trình duyệt đang chặn phát âm thanh. Bà con bấm lại nút Nghe đọc nhé.');
+      return;
+    }
+
+    // Nếu chạy localhost (404) hoặc chưa có key server (503) → fallback giọng máy nếu có
+    if (!apiKey && (code === 'HTTP_404' || code === 'MISSING_SERVER_KEY' || code === 'HTTP_503')) {
+      const hasSynth = 'speechSynthesis' in window;
+      const viVoice = hasSynth ? findVietnameseVoice() : undefined;
+      if (hasSynth && viVoice) {
+        playNativeSpeech(fullText, viVoice, sessionId, onEnd, onError);
+        return;
+      }
+    }
+
+    onError(
+      apiKey
+        ? 'Không tạo được giọng đọc Gemini. Bạn kiểm tra lại API Key (mã AIza...) trong nút "Giọng AI" nhé.'
+        : 'Không kết nối được tới dịch vụ giọng đọc. Bà con kiểm tra lại mạng nhé.'
+    );
   }
 }
 
@@ -384,11 +412,7 @@ function playNativeSpeech(
 }
 
 /**
- * Đọc văn bản tiếng Việt truyền cảm:
- * 1. Nếu đã cache âm thanh → phát ngay lập tức.
- * 2. Nếu người dùng có Key riêng → gọi trực tiếp gemini-3.8-flash-tts.
- * 3. Nếu đang có mạng → gọi qua Vercel Function /api/tts để mọi điện thoại đều nghe giọng AI truyền cảm.
- * 4. Khi mất mạng → dùng giọng tiếng Việt có sẵn trên thiết bị.
+ * Đọc văn bản tiếng Việt truyền cảm với cơ chế cắt đoạn + tải trước (giảm độ trễ khi mở bài dài).
  */
 export function speakVietnamese(
   rawText: string,
@@ -413,36 +437,15 @@ export function speakVietnamese(
     return { supported: true };
   }
 
-  // Mở khóa Audio ngay trong cú chạm để iOS Safari / Android Chrome không chặn phát sau khi fetch
   const audioEl = createUnlockedAudioElement();
   const voice = getGeminiVoice();
-  const cacheKey = `${voice}:${cleaned}`;
-  const cached = audioUrlCache.get(cacheKey);
-  if (cached) {
-    void playAudioUrl(audioEl, cached, currentSession, onEnd, onError);
-    return { supported: true };
-  }
-
   const apiKey = getGeminiApiKey();
   const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
 
-  if (apiKey && isOnline) {
-    void playWithDirectGeminiTts(
+  if (isOnline) {
+    void playChunkedGeminiTts(
       cleaned,
       apiKey,
-      voice,
-      currentSession,
-      audioEl,
-      onEnd,
-      onError,
-      onLoadingChange
-    );
-    return { supported: true };
-  }
-
-  if (isOnline) {
-    void playViaServerTts(
-      cleaned,
       voice,
       currentSession,
       audioEl,
