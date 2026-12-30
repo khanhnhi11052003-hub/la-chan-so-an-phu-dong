@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ChevronDown,
   ChevronUp,
@@ -54,6 +54,12 @@ export function SkillsTab({ skills }: SkillsTabProps) {
   const [loadingId, setLoadingId] = useState<string | null>(null);
   const [speechNotice, setSpeechNotice] = useState<string | null>(null);
   const [speed, setSpeed] = useState<SpeechSpeedOption>(() => getSpeechSpeed());
+
+  useEffect(() => {
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
 
   const cycleSpeed = () => {
     const next: SpeechSpeedOption = speed === 0.9 ? 1.1 : speed === 1.1 ? 1.3 : 0.9;

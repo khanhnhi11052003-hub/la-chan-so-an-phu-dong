@@ -22,6 +22,7 @@ const inflightRequests = new Map<string, Promise<string>>();
 let cachedVoices: SpeechSynthesisVoice[] = [];
 let activeUtterance: SpeechSynthesisUtterance | null = null;
 let activeAudio: HTMLAudioElement | null = null;
+let activeAbortController: AbortController | null = null;
 let speechSessionId = 0;
 
 if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -163,8 +164,11 @@ function createUnlockedAudioElement(): HTMLAudioElement {
     if (playPromise && typeof playPromise.then === 'function') {
       playPromise
         .then(() => {
-          audioEl.pause();
-          audioEl.currentTime = 0;
+          // Chỉ pause nếu src vẫn đang là file im lặng, tránh ngắt nhầm âm thanh thật
+          if (audioEl.src === SILENT_WAV_DATA_URL) {
+            audioEl.pause();
+            audioEl.currentTime = 0;
+          }
         })
         .catch(() => {
           // Bỏ qua nếu trình duyệt không cần unlock
@@ -179,7 +183,8 @@ function createUnlockedAudioElement(): HTMLAudioElement {
 async function fetchChunkAudioUrl(
   chunk: string,
   voice: GeminiVoiceOption,
-  apiKey: string
+  apiKey: string,
+  signal?: AbortSignal
 ): Promise<string> {
   const cacheKey = `${voice}:${chunk}`;
   const cached = audioUrlCache.get(cacheKey);
@@ -238,6 +243,7 @@ async function fetchChunkAudioUrl(
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text: chunk, voice }),
+      signal,
     });
 
     if (!res.ok) {
@@ -295,6 +301,7 @@ function playSingleAudioUrl(
     };
 
     audioEl.src = audioUrl;
+    audioEl.load();
     audioEl.currentTime = 0;
     audioEl.playbackRate = getSpeechSpeed();
 
@@ -314,6 +321,7 @@ async function playChunkedGeminiTts(
   voice: GeminiVoiceOption,
   sessionId: number,
   audioEl: HTMLAudioElement,
+  signal: AbortSignal,
   onEnd: () => void,
   onError: (message: string) => void,
   onLoadingChange?: (loading: boolean) => void
@@ -328,14 +336,14 @@ async function playChunkedGeminiTts(
       const isCached = audioUrlCache.has(cacheKey);
       if (!isCached) onLoadingChange?.(true);
 
-      const url = await fetchChunkAudioUrl(chunks[i], voice, apiKey);
+      const url = await fetchChunkAudioUrl(chunks[i], voice, apiKey, signal);
       onLoadingChange?.(false);
 
       if (sessionId !== speechSessionId) return;
 
       // Trong lúc đang phát đoạn i, tải trước đoạn i + 1 ở chế độ nền để nối mượt mà không bị chờ
       if (i + 1 < chunks.length) {
-        void fetchChunkAudioUrl(chunks[i + 1], voice, apiKey).catch(() => {});
+        void fetchChunkAudioUrl(chunks[i + 1], voice, apiKey, signal).catch(() => {});
       }
 
       await playSingleAudioUrl(audioEl, url, sessionId);
@@ -490,12 +498,14 @@ export function speakVietnamese(
   const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
 
   if (isOnline) {
+    activeAbortController = new AbortController();
     void playChunkedGeminiTts(
       cleaned,
       apiKey,
       voice,
       currentSession,
       audioEl,
+      activeAbortController.signal,
       onEnd,
       onError,
       onLoadingChange
@@ -520,8 +530,15 @@ export function stopSpeaking(): void {
   speechSessionId += 1;
   activeUtterance = null;
 
+  if (activeAbortController) {
+    activeAbortController.abort();
+    activeAbortController = null;
+  }
+
   if (activeAudio) {
     try {
+      activeAudio.onended = null;
+      activeAudio.onerror = null;
       activeAudio.pause();
       activeAudio.src = '';
     } catch {
